@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend: run (uvicorn)",
+      "type": "shell",
+      "command": "cd backend && .venv/bin/python -m uvicorn app.main:create_app --factory --reload --port 8000",
+      "windows": { "command": "cd backend; .\\.venv\\Scripts\\python -m uvicorn app.main:create_app --factory --reload --port 8000" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: run (next dev)",
+      "type": "shell",
+      "command": "cd frontend && npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "run both",
+      "dependsOn": ["backend: run (uvicorn)", "frontend: run (next dev)"],
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: test",
+      "type": "shell",
+      "command": "cd backend && .venv/bin/python -m pytest",
+      "windows": { "command": "cd backend; .\\.venv\\Scripts\\python -m pytest" },
+      "problemMatcher": []
+    },
+    {
+      "label": "backend: lint + types",
+      "type": "shell",
+      "command": "cd backend && .venv/bin/ruff check . && .venv/bin/mypy app",
+      "windows": { "command": "cd backend; .\\.venv\\Scripts\\ruff check .; .\\.venv\\Scripts\\mypy app" },
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: test",
+      "type": "shell",
+      "command": "cd frontend && npm test",
+      "problemMatcher": []
+    },
+    {
+      "label": "frontend: lint + types",
+      "type": "shell",
+      "command": "cd frontend && npm run lint && npm run typecheck",
+      "problemMatcher": []
+    },
+    {
+      "label": "e2e (Playwright, 1 worker)",
+      "type": "shell",
+      "command": "cd frontend && npx playwright test --workers=1 --trace off",
+      "problemMatcher": []
+    },
+    {
+      "label": "secret scan",
+      "type": "shell",
+      "command": "python scripts/scan_secrets.py",
+      "problemMatcher": []
+    }
+  ]
+}

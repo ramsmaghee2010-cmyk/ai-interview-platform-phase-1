@@ -1,0 +1,40 @@
+[project]
+name = "ai-interview-platform-backend"
+version = "0.1.0-phase1"
+description = "AI Interview Platform backend (Phase 1: foundation). Development build; all AI services are simulated."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "pydantic>=2",
+  "sqlalchemy>=2",
+  "alembic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff", "mypy"]
+postgres = ["psycopg[binary]"]  # optional; PostgreSQL is UNVERIFIED in Phase 1
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["migrations/versions/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501", "B018"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["app"]
+plugins = []

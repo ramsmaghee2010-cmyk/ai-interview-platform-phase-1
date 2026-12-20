@@ -1,0 +1,20 @@
+.skip { position: absolute; left: var(--space-4); top: -100px; z-index: var(--z-toast); padding: var(--space-3) var(--space-4); background: var(--color-surface-inverse); color: var(--color-text-on-accent); border-radius: var(--radius-md); font-weight: var(--weight-semibold); }
+.skip:focus { top: var(--space-3); }
+
+.header { position: sticky; top: 0; z-index: var(--z-header); background: rgb(246 248 251 / 92%); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border); }
+.headerInner { max-width: var(--container-max); margin: 0 auto; padding: var(--space-3) var(--space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-text-heading); font-family: var(--font-heading); font-weight: var(--weight-bold); font-size: var(--text-lg); text-decoration: none; min-height: var(--touch-target); }
+.brandMark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--color-surface-inverse); color: var(--color-text-on-accent); }
+.brandText { display: none; }
+@media (min-width: 480px) { .brandText { display: inline; } }
+
+.main { display: block; outline: none; }
+.container { max-width: var(--container-max); margin: 0 auto; padding: var(--space-6) var(--space-5); }
+.narrow { max-width: var(--container-narrow); }
+@media (max-width: 480px) { .container { padding: var(--space-5) var(--space-4); } }
+
+.footer { margin-top: var(--space-8); background: var(--color-surface); border-top: 1px solid var(--color-border); }
+.footerInner { max-width: var(--container-max); margin: 0 auto; padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+.footerRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.footerText { color: var(--color-text-muted); font-size: var(--text-sm); max-width: 44rem; }
+.buildLine { color: var(--color-text-muted); font-size: var(--text-xs); }

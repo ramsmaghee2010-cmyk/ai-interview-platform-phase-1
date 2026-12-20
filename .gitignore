@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+# node / next
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+# playwright
+playwright-report/
+test-results/
+blob-report/
+frontend/tests/e2e/.auth/
+# os / editor
+.DS_Store
+Thumbs.db

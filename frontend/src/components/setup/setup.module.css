@@ -1,0 +1,28 @@
+.wrap { display: flex; flex-direction: column; gap: var(--space-5); }
+.top { display: flex; flex-direction: column; gap: var(--space-4); }
+.panel { display: flex; flex-direction: column; gap: var(--space-5); }
+.stepHead { display: flex; flex-direction: column; gap: var(--space-2); }
+.stepHead h1 { font-size: var(--text-2xl); outline: none; }
+.lead { color: var(--color-text-muted); }
+.form { display: flex; flex-direction: column; gap: var(--space-5); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; padding-top: var(--space-2); }
+.actionsRight { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.summaryErr ul { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.notice { display: flex; flex-direction: column; gap: var(--space-4); }
+.noticeSection h3 { font-size: var(--text-md); margin-bottom: var(--space-1); }
+.noticeSection p { color: var(--color-text); }
+.dl { display: grid; grid-template-columns: 1fr; gap: var(--space-1) var(--space-5); margin: 0; }
+@media (min-width: 640px) { .dl { grid-template-columns: max-content 1fr; } }
+.dl dt { font-weight: var(--weight-semibold); color: var(--color-text-heading); }
+.dl dd { margin: 0 0 var(--space-2); color: var(--color-text); overflow-wrap: anywhere; }
+.reviewHead { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap: wrap; }
+.reviewHead h2 { font-size: var(--text-lg); }
+.meterBox { display: flex; flex-direction: column; gap: var(--space-3); }
+.audioGrid { display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .audioGrid { grid-template-columns: 1fr 1fr; } }
+.statusRow { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.doneHero { display: flex; flex-direction: column; gap: var(--space-3); }
+.doneIcon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--color-surface-success); color: var(--color-text-success); }
+.statusPanel { display: flex; gap: var(--space-3); align-items: flex-start; }
+.statusPanel p { color: var(--color-text-muted); }
+.phaseList { margin: 0; padding-left: var(--space-5); color: var(--color-text); }
